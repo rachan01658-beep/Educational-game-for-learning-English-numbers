@@ -1,0 +1,151 @@
+/* CSS Variables & Theme */
+:root {
+    --primary: #4f46e5;
+    --secondary: #ec4899;
+    --bg-dark: #0f172a;
+    --bg-light: #f8fafc;
+    --text-dark: #f1f5f9;
+    --text-light: #1e293b;
+}
+
+body {
+    margin: 0;
+    overflow: hidden; /* Prevent scrolling, act like app */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-dark);
+    transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode {
+    background: var(--bg-light);
+    color: var(--text-light);
+}
+
+/* Animated Background */
+.bg-animated {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    background: linear-gradient(45deg, #0f172a, #1e1b4b, #312e81);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+body.light-mode .bg-animated {
+    background: linear-gradient(45deg, #e0e7ff, #f3e8ff, #fce7f3);
+    background-size: 400% 400%;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Shapes */
+.shape {
+    position: absolute;
+    filter: blur(50px);
+    opacity: 0.5;
+    border-radius: 50%;
+    animation: float 10s infinite alternate;
+}
+.shape-1 { top: -10%; left: -10%; width: 40vw; height: 40vw; background: var(--primary); }
+.shape-2 { bottom: -10%; right: -10%; width: 30vw; height: 30vw; background: var(--secondary); }
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(50px) scale(1.1); }
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+body.light-mode .glass {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Neon Glow */
+.neon-btn {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--primary);
+    color: white;
+    text-shadow: 0 0 5px var(--primary);
+    box-shadow: 0 0 5px var(--primary), inset 0 0 5px var(--primary);
+    transition: all 0.3s ease;
+}
+body.light-mode .neon-btn { color: var(--primary); }
+.neon-btn:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 20px var(--primary), inset 0 0 10px var(--primary);
+    transform: scale(1.05);
+}
+
+/* Video & Canvas Overlay */
+#camera-container {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 0; /* Behind UI */
+}
+#webcam {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror image */
+    opacity: 0.3; /* Dimmed background */
+}
+#game-canvas {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    transform: scaleX(-1); /* Mirror canvas to match webcam */
+    pointer-events: none; /* Let clicks pass through to UI */
+}
+
+/* UI Layer */
+#ui-layer {
+    position: relative;
+    z-index: 10;
+    width: 100vw; height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen {
+    display: none;
+    width: 100%; height: 100%;
+    padding: 2rem;
+    animation: fadeIn 0.5s ease;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+
+/* Typography & Accessibility */
+h1, h2, h3 { font-weight: 800; letter-spacing: 1px; }
+.text-huge { font-size: 5rem; font-weight: 900; }
+
+/* Loading Overlay */
+#loading-screen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg-dark);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+.loader {
+    border: 5px solid rgba(255,255,255,0.1); border-top: 5px solid var(--primary);
+    border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
